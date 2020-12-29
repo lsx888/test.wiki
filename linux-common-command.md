@@ -189,7 +189,7 @@ $ service crond restart //重启服务
 function rollback() 
 {
     base_path="$(cd "$(dirname "$0")"; pwd)"
-    cp ${base_path}/classbak/BmsSubSystemAssignRegisterMessage.classbak /home/bms/OpenAS_Tomcat/webapps/BMS/WEB-INF/classes/com/huawei/bme/translation/message/business/BmsSubSystemAssignRegisterMessage.class
+    cp ${base_path}/classbak/BmsSubSystemAssignRegisterMessage.classbak /business/sage.class
 	if [ "$?" != "0" ]; then 
 		return 3
 	fi
@@ -241,7 +241,7 @@ find命令
 userdel -r haha
 
 修改密码
-echo "Huawei@123" |passwd --stdin lisx1
+echo "lisx@123" |passwd --stdin lisx1
 
 
 宁先敏(nwx333657) 2019-11-01 10:58
