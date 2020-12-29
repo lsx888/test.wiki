@@ -172,7 +172,6 @@ jvm堆转储快照
 项目中
 
 之前的wiki
-http://wiki.inhuawei.com/pages/viewpage.action?pageId=45883239
 
 当虚拟机内已经出现oom异常了，接下来日志里面出现的oom其实是不准确的
 复现与分析也是同等重要的。
