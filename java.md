@@ -1,3 +1,5 @@
+java8 Predicate     https://blog.csdn.net/w605283073/article/details/89410918
+
 循环次数
 
 int cycleTime = (listSize + singleInsertMaxCount - 1) / singleInsertMaxCount
