@@ -1,3 +1,7 @@
+Java8通用Builder创建对象
+来自 <https://blog.csdn.net/zhou_fan_xi/article/details/104015465> 
+
+
 Java探针-Java Agent技术-阿里面试题
 来自 <https://www.cnblogs.com/aspirant/p/8796974.html> 
 
