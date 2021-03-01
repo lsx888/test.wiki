@@ -1,3 +1,5 @@
+【在使用Timer或者ScheduledThreadPoolExecutor执行周期性任务时，实现Runnable接口必须在方法内捕获异常】
+
 3.2	创建新表
 升级的时候新增一张表。
 【说明】
