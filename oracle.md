@@ -1,6 +1,8 @@
 # 生成awr报告
 1.切换到oracle用户并进入oracle目录（该目录疑似ORACLE_HOME的变量目录）如
 oracle@NKG1000019141：/opt/oracle/product/11gR2/db/rdbms/admin>
+
+***
 2.使用sqlplus / as sysdba后执行
   SQL> @awrrpt.sql
 3。根据提示选择对应的参数
