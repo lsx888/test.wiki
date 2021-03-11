@@ -1,3 +1,65 @@
+
+oracle中恢复数据
+      oracle用的flashback和“回收站”可恢复数据，mysql可用binlog来恢复数据（binlog日志是一个二进制文件，可以用binlog2sql工具来打开。binlog日志除了用来恢复数据还可以用来做主从复制等操作）。
+
+      oracle 10g 11g默认没有开启回闪功能且我们项目也没有开启回闪功能，所以这里暂时讲以回收站回复数据的方式恢复数据。
+
+      假如需要开启回闪功能，有时候直接开启回闪（alter database flashback on;）需要报错，此时可能需要先打开开启数据库归档（alter database archive;详细可参考https://blog.csdn.net/congjiumi6955/article/details/100447489）。
+
+       恢复误删除的表
+
+          先创建一个表，插入两条数据，然后删除的操作语句。       
+
+create table t_oms_temp_lisx3
+(
+CMSID VARCHAR2(32),
+CONTENT_ID VARCHAR2(32),
+CONTENT_NAME VARCHAR2(32)
+);
+insert into t_oms_temp_lisx3 (cmsid,content_name) values(2,'lisx2');
+drop table t_oms_temp_lisx3;
+
+         在回收站中查询到删除的表的object_name
+
+select object_name,original_name,type,droptime from user_recyclebin;
+
+根据查询出来的OBJECT_NAME使用回闪功能将表及表里的数据恢复，可以并可以重新将表命名。
+
+flashback table "BIN$vP3RT2fIt+/gUwEAAH+1bA==$0" to before drop rename to T_OMS_TEMP_LISX3;
+
+          oracle的回闪功能还可以回闪整个数据库。
+
+       恢复误删除的表中的数据
+
+        查询oracle当前时间
+
+select to_char(sysdate,'yyyy-mm-dd hh24:mi:ss') from dual;
+
+       允许该表row能够移动。
+
+       alter table t_oms_temp_lisx3 enable row movement;
+
+        查询删除数据的时间点的数据
+
+   select * from t_oms_temp_lisx3 as of timestamp to_timestamp('2021-03-08 10:29:00','yyyy-mm-dd hh24:mi:ss'); 
+
+       恢复删除且已提交的数据
+
+flashback table t_oms_temp_lisx3 to timestamp to_timestamp('2021-03-08 10:29:00','yyyy-mm-dd hh24:mi:ss');
+  
+ 
+    AWR报告、ASH报告和ADDM报告区别是什么？
+
+         如果是看某一条sql的执行效率可查看执行计划分析。  
+
+         如果在一个小时以内发 生的我们可以通过生成ASH报告来找出SQL.如果是1小时以上或几天我们可以通过AWR报告来找出几小时，几天（七天或八天）以来最影响系统的SQL语句。ADDM报 告基于AWR库，默认可以保存30天的ADDM报告。
+
+         AWR：一堆历史性能数据，是10g中的一个新特性，可以用来帮助DBA来发现数据库的性能瓶颈。Oracle安装好后自动启动的，不需要特别的设置。
+
+         ASH：ASH 数据放在内存的，最小值为1MB,最大值不超过30MB。每秒采样一次，记录活动会话等待的事件。不活动的会话不会采样，采样工作由新引入的后台进程MMNL来完成。MMNL进程在ASH写满后会将信息写出到AWR负载库 中。ASH全部写出是不可接受的，所以一般只写入收集的10%的数据量.
+
+         ADDM:基于AWR库，默认可以保存30天的报告。
+
 # 生成awr报告
 1.切换到oracle用户并进入oracle目录（该目录疑似ORACLE_HOME的变量目录）如
 oracle@NKG1000019141：/opt/oracle/product/11gR2/db/rdbms/admin>
